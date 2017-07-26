@@ -231,14 +231,14 @@ Default: true
 
 Default: null
 ***
-Columns will attempt to call the list of plugins. See Plugins for more information.
+Список плагинов, который будет вызывать Columns. Дополнительные сведения см. В разделе «Плагины».
 
 ***
 **query** (String)
 
 Default: null
 ***
-If set, will filter data to only to those rows with values that match query.
+Если установлено, то будут фильтроваться данные только тех строк, значения которых соответствуют запросу.
 ```
 var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
 
@@ -253,7 +253,7 @@ $('#columns').columns({
 Default: false
 ***
 
-If true, sort data in reverse order; sortBy must be set.
+Если True, то данные сортируются в обратном порядке, используется вместе с sortBy.
 
 ```
 var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
@@ -269,7 +269,7 @@ $('#columns').columns({
 
 Default: null
 ***
-If set, formats the table to the schema's design. Each schema object requires two attributes: header (the title of column) and key (the corresponding data attribute key). See Schema, for more information.
+Если установлено, то форматирует таблицу согласно схеме представления данных. Каждый объект элемента схемы должен содержать два атрибута: header (заголовок столбца) и key (соответствующий ключ атрибута данных). См. "Схема", для получения дополнительной информации.
 
 ```
 var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
