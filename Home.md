@@ -209,7 +209,7 @@ $('#columns').columns({
 ***
 **page** (Number)
 
-_Default_: 1
+_Default_: `1`
 ***
 Отображаемая страница
 
@@ -218,3 +218,244 @@ _Default_: 1
 ***
 
 Общее число страниц в таблице. По умолчанию плагин Columns автоматически рассчитывает количество страниц.
+
+***
+**paginating** (Number)
+***
+If false, the default paginating functionality will be disabled. This may be used to create custom functionality. See Create Plugins for more information.
+
+Default: true
+***
+**plugins** (Array)
+***
+Columns will attempt to call the list of plugins. See Plugins for more information.
+
+Default: null
+***
+**query** (String)
+***
+If set, will filter data to only to those rows with values that match query.
+
+Default: null
+
+var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
+
+$('#columns').columns({ 
+  data: json,
+  query:'row2'
+});
+
+***
+**reverse** (Boolean)
+***
+
+If true, sort data in reverse order; sortBy must be set.
+
+Default: false
+
+var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
+
+$('#columns').columns({ 
+  data: json,
+  sortBy: 'col2',
+  reverse: true
+});
+
+***
+**schema** (Array of Objects)
+***
+If set, formats the table to the schema's design. Each schema object requires two attributes: header (the title of column) and key (the corresponding data attribute key). See Schema, for more information.
+
+Default: null
+
+var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
+
+$('#columns').columns({ 
+  data: json,
+  schema:[
+      { "header":"Column 1","key":"col1"},
+      { "header":"Column 2","key":"col2"}
+  ]
+});
+
+***
+**search** (Boolean)
+***
+
+If true, the search box will be displayed. By default, the search box is true only during initialization. See Templating for more information.
+
+Default: true
+***
+**searchableFields** (Array of JSON keys)
+***
+
+If set, the listed keys and there associated values will be searched. If null, all data is searchable.
+
+Default: null
+
+var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
+
+$('#columns').columns({ 
+  data: json,
+  searchableFields: ['col1'],
+  schema:[
+    { "header":"Column 1","key":"col1"},
+    { "header":"Column 2","key":"col2"}
+  ]
+});
+
+***
+**searching** (Boolean)
+***
+
+If false, the default searching functionality will be disabled. This may be used to create custom functionality. See Create Plugins for more information.
+
+Default: true
+
+***
+**showRows** (Array of Numbers)
+***
+
+If set, displays a select box with each number as an option.
+
+Default: [5, 10, 25, 50]
+
+***
+**size** (Number)
+***
+
+The number of rows to display per page.
+
+Default: 10
+
+***
+**sortableFields** (Array of JSON keys)
+***
+
+If set, the columns associated with the listed keys will be sortable. If null, all columns will be sortable.
+
+Default: null
+
+var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
+
+$('#columns').columns({ 
+  data: json,
+  sortableFields: ['col1'],
+  schema:[
+    { "header":"Column 1","key":"col1"},
+    { "header":"Column 2","key":"col2"}
+  ]
+});
+
+***
+**sortBy** (String)
+***
+If set, sort data by at that attribute key
+
+Default: null
+
+var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
+
+$('#columns').columns({ 
+  data: json,
+  sortBy: 'col2'
+});
+
+***
+**sorting** (Boolean)
+***
+
+If false, the default sorting functionality will be disabled. This may be used to create custom functionality. See Create Plugins for more information.
+
+Default: true
+
+***
+**templateFile** (String)
+***
+
+The path to an external Mustache Template. If null, default template will be used. See Templating for more information.
+
+Default: null
+
+var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
+
+$('#columns').columns({ 
+  data: json,
+  template: 'template/custom.mst'
+});
+
+***
+**Schema** (Array of objects)
+***
+Schema is a blueprint for columns to build the table. With schema you can set column order and column header or even remove columns all together from the original data. Schema allows for templates to be create for row data, and conditional statements can be added to show only desired data.
+
+Schema is an Array of Objects. Each object serves as a table column, and must contain a header and key attribute. The order in which the object are place in the array is the order that they will appear in the table. See below for additional information about the different options that can be applied to each schema object.
+
+* condition (Function)
+
+This is a condition that each column data must meet to be displayed. The function must return a Boolean.
+
+var json = [{"col1":"1", "col2":"one"}, {"col1":"2", "col2":"two"}, {"col1":"3", "col2":"three"}];
+
+$('#columns').columns({ 
+  data: json,
+  schema:[
+      {"header":"Numbers","key":"col1", "condition":function(val) { return (val%2 != 0); /*only show odd numbers */ } },
+      {"header":"Words","key":"col2"}
+  ]
+});
+
+* header (String)
+
+REQUIRED. The title for the column header.
+
+var json = [{"col1":"1", "col2":"one"}, {"col1":"2", "col2":"two"}, {"col1":"3", "col2":"three"}];
+
+$('#columns').columns({ 
+  data: json,
+  schema:[
+      {"header":"Numbers","key":"col1"},
+      {"header":"Words","key":"col2"}
+  ]
+});
+* hide (Boolean)
+
+If true, prevents the column from being display. The data within the object is still available to be used by other columns.
+
+var json = [{"col1":"1", "col2":"one"}, {"col1":"2", "col2":"two"}, {"col1":"3", "col2":"three"}];
+
+$('#columns').columns({ 
+  data: json,
+  schema:[
+      {"header":"Numbers","key":"col1"},
+      {"header":"Words","key":"col2", "hide": true}
+  ]
+});
+* key (String)
+
+REQUIRED. The corresponding data attribute key for this columns data.
+
+var json = [{"col1":"1", "col2":"one"}, {"col1":"2", "col2":"two"}, {"col1":"3", "col2":"three"}];
+
+$('#columns').columns({ 
+  data: json,
+  schema:[
+      {"header":"Numbers","key":"col1"},
+      {"header":"Words","key":"col2"}
+  ]
+});
+* template (String)
+
+The template allows for a row data to be customized by utilizing a Mustache template. All Mustache compatible syntax is available to the Schema Template.
+
+var json = [{"col1":"1", "col2":"one"}, {"col1":"2", "col2":"two"}, {"col1":"3", "col2":"three"}];
+
+$('#columns').columns({ 
+  data: json,
+  schema:[
+      {"header":"Numbers","key":"col1", "template":"This is row {{#col1}}<strong>{{col1}}</strong>{{/col1}}."},
+      {"header":"Words","key":"col2"}
+  ]
+});
+
+
