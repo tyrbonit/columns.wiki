@@ -50,3 +50,53 @@ $('#example1').columns({
       ]
   });
 ```
+### Пример 2: Использование данных с внешнего источника
+```
+$.ajax({
+      url:'data.json',
+      dataType: 'json', 
+      success: function(json) { 
+          example2 = $('#example2').columns({
+              data:json, 
+          }); 
+      }
+  }); 
+```
+### Пример 3: Использование собственной схемы данных и шаблонов представления
+```
+$.ajax({
+      url:'data.json',
+      dataType: 'json', 
+      success: function(json) { 
+          example3 = $('#example3').columns({
+              data:json,
+              schema: [
+                  {"header":"ID", "key":"id", "template":"000{{id}}"},
+                  {"header":"Name", "key":"name"},
+                  {"header":"Email", "key":"email", "template":'<a href="mailto:{{email}}">{{email}}</a>'},
+                  {"header":"Gender", "key":"gender"}
+              ]
+
+          }); 
+      }
+  });
+```
+### Пример 4: Использование условных выражений
+```
+$.ajax({
+      url:'data.json',
+      dataType: 'json', 
+      success: function(json) { 
+          example4 = $('#example4').columns({
+              data:json,
+              schema: [
+                  {"header":"ID", "key":"id", "template":"000{{id}}"},
+                  {"header":"Name", "key":"name"},
+                  {"header":"Email", "key":"email", "template":'<a href="mailto:{{email}}">{{email}}</a>'},
+                  {"header":"Gender", "key":"gender", "condition":function(val) {return (val=="male");}}
+              ]
+
+          }); 
+      }
+  });
+```
