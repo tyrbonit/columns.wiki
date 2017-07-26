@@ -470,3 +470,35 @@ $('#columns').columns({
 });
 ```
 
+## Шаблонизация
+Плагин Columns позволяет создавать пользовательские шаблоны с использованием системы шаблонов Mustache. Это позволяет разработчикам добавлять свои классы и создавать структуру в столбцах.
+
+### Переменные представления
+
+Если пользовательский шаблон не задан, будет использоваться шаблон по умолчанию. Переменные, которые передаются в шаблон, хранятся в объекте view. По умолчанию в this.view хранятся следующие переменные:
+
+prevPage: The number of the previous page.
+
+nextPage: The number of the next page.
+
+prevPageExist: If true, there is a valid previous page.
+
+nextPageExists: If true, there is a valid next page.
+
+resultRange: The range of rows currently being displayed.
+
+tableTotal: The total number of rows for the entire table.
+
+showRowsMenu: Outputs the Show Rows select box.
+
+rows: An object containing the rows data for the current page.
+
+headers: An object containing the header data. Headers can be one of four possible states (sortable,notSortable,sortedUp,sortedDown)
+
+query: The current query value, if any.
+
+search: If true, the search box will be rendered. By default Columns will only render the search box once during initialization.
+
+table: If true, the table will be rendered. Unlike the search box, the table is render each time the user calls for different data (i.e. next page, search, sort)
+
+Default Template
