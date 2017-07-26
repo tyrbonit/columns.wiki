@@ -100,3 +100,44 @@ $.ajax({
       }
   });
 ```
+### Пример 5: Разрушение старой таблицы и создание новой
+```
+$.ajax({
+        url:'data.json',
+        dataType: 'json', 
+        success: function(json) { 
+            example5 = $('#example5').columns({
+                data:json,
+                schema: [
+                    {"header":"ID", "key":"id", "template":"000{{id}}"},
+                    {"header":"Name", "key":"name"},
+                    {"header":"Email", "key":"email", "template":'<a href="mailto:{{email}}">{{email}}</a>'},
+                    {"header":"Gender", "key":"gender"}
+                ]
+
+            }); 
+        }
+    });
+
+    $('#example5Button').click(function() { 
+        $('#example5').columns('destroy');
+
+        $.ajax({
+            url:'data.json',
+            dataType: 'json', 
+            success: function(json) { 
+                example8 = $('#example8').columns({
+                    data:json,
+                    schema: [
+                        {"header":"Name", "key":"name"},
+                        {"header":"Email", "key":"email", "template":'<a href="mailto:{{email}}">{{email}}</a>'},
+                        {"header":"Address", "key":"address"},
+                        {"header":"City", "key":"city"},
+                        {"header":"State", "key":"state"}
+                        {"header":"Zip", "key":"zip"}
+                    ]
+                });
+            }
+        });
+    });
+```
