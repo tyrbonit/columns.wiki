@@ -593,3 +593,173 @@ $('#columns').columns({
 
 <!-- Columns Table: Only rendered while table is true -->
 ```
+
+## API
+### **create**
+
+This method creates the Columns table on demand.
+
+Внешний вызов:
+```
+$('#columns').columns('create');
+```
+To call internally from a plugin use this.create().
+
+### **destroy**
+
+This method destroys all Columns data associated with the selector and removes it from the DOM. This method is necessary for reinitializing Columns.
+
+Внешний вызов:
+```
+$('#columns').columns('destroy');
+```
+To call internally from a plugin use this.destroy().
+
+### **getObject**
+
+This method returns Columns' object
+
+Внешний вызов:
+```
+var columns_object = $('#columns').columns('getObject');
+```
+To call internally from a plugin use this.
+
+### **getPage**
+
+This method returns the table's current page.
+
+Внешний вызов:
+```
+var current_page = $('#columns').columns('getPage');
+```
+To call internally from a plugin use this.page.
+
+### **getQuery**
+
+This method returns the current search query.
+
+Внешний вызов:
+```
+var search_query = $('#columns').columns('getQuery');
+```
+To call internally from a plugin use this.query.
+
+### **getRange**
+
+This method returns the table's current page range. Range is returned as an object.
+
+Внешний вызов:
+```
+var range = $('#columns').columns('getRange');
+```
+To call internally from a plugin use this.range.
+
+### **getRows**
+
+This method returns the table's current page rows. Rows are returned as an array.
+
+Внешний вызов:
+```
+var rows = $('#columns').columns('getRows');
+```
+To call internally from a plugin use this.rows.
+
+### **getTemplate**
+
+This method returns the Column's Mustache template.
+
+Внешний вызов:
+```
+var template = $('#columns').columns('getTemplate');
+```
+To call internally from a plugin use this.template.
+
+### **getThead**
+
+This method returns the table's thead. Thead is returned as an array.
+
+Внешний вызов:
+```
+var thead = $('#columns').columns('getThead');
+```
+To call internally from a plugin use this.thead.
+
+### **getTotal**
+This method returns an interger of the table's current total. Note: This is total after filters and conditions have been applied.
+
+Внешний вызов:
+```
+var total = $('#columns').columns('getTotal');
+```
+To call internally from a plugin use this.total.
+
+### **getView**
+
+This method returns the view object that was used to render the Mustache template.
+
+Внешний вызов:
+```
+var columns_view = $('#columns').columns('getView');
+```
+To call internally from a plugin use this.view.
+
+### **gotoPage(int)**
+
+This method takes an intiger and if the page exists, changes the table's current page. Note: false is returned if page doesn't exist.
+
+Внешний вызов:
+```
+$('#columns').columns('gotoPage', 3);
+```
+To call internally from a plugin use this.gotoPage(3).
+
+### **pageExists(int)**
+
+This method takes an intiger and checks if the page exists in the current table. Returns boolean. Note: Pages start with 1.
+
+Внешний вызов:
+```
+var page_exists = $('#columns').columns('pageExists', 3);
+```
+To call internally from a plugin use this.pageExists(3).
+
+### **resetData**
+
+This method resets data to it original state and returns the result.
+
+Внешний вызов:
+```
+$('#columns').columns('resetData');
+```
+To call internally from a plugin use this.resetDate().
+
+### **setMaster(Array)**
+
+This method overwrites the master data object and requires an Array. This method would be used to display new data after initialization.
+
+Внешний вызов:
+```
+$('#columns').columns('setMaster', data);
+```
+To call internally from a plugin use this.setMaster(data).
+
+### **setRange()**
+
+This method sets the range of rows based on the current page and total.
+
+Внешний вызов:
+```
+$('#columns').columns('setRange');
+```
+To call internally from a plugin use this.setRange().
+
+### **setTotal(int)**
+
+This method sets the total number of rows for the table. By default, total is calculated by Columns. To prevent Columns from overwriting total, searching should be disabled.
+
+Внешний вызов:
+```
+$('#columns').columns('setTotal', 100);
+To call internally from a plugin use this.setTotal(100).
+```
