@@ -607,7 +607,7 @@ $('#columns').columns('create');
 
 ### **destroy**
 
-This method destroys all Columns data associated with the selector and removes it from the DOM. This method is necessary for reinitializing Columns.
+Этот метод уничтожает и удаляет из DOM все данные Columns, связанные с селектором. Этот метод необходим для повторной инициализации Columns.
 
 Внешний вызов:
 ```
@@ -677,7 +677,7 @@ var template = $('#columns').columns('getTemplate');
 
 ### **getThead**
 
-This method returns the table's thead. Thead is returned as an array.
+Этот метод возвращает thead таблицы. Thead возвращается как массив.
 
 Внешний вызов:
 ```
@@ -686,7 +686,7 @@ var thead = $('#columns').columns('getThead');
 Для вызова изнутри плагина используется this.thead.
 
 ### **getTotal**
-This method returns an interger of the table's current total. Note: This is total after filters and conditions have been applied.
+Этот метод возвращает целое число текущего итога таблицы. Примечание: является итоговым значением после применения фильтров и условий.
 
 Внешний вызов:
 ```
@@ -696,7 +696,7 @@ var total = $('#columns').columns('getTotal');
 
 ### **getView**
 
-This method returns the view object that was used to render the Mustache template.
+Этот метод возвращает объект view, который был использован для визуализации Mustache шаблона.
 
 Внешний вызов:
 ```
@@ -706,7 +706,7 @@ var columns_view = $('#columns').columns('getView');
 
 ### **gotoPage(int)**
 
-This method takes an intiger and if the page exists, changes the table's current page. Note: false is returned if page doesn't exist.
+Этот метод принимает целое число и, если страница существует, изменяет текущую страницу таблицы. Примечание: возвращается false, если страница не существует.
 
 Внешний вызов:
 ```
