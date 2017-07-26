@@ -503,7 +503,7 @@ $('#columns').columns({
 
 ### Шаблон по умолчанию
 ```
-<!-- Search Box: Only rendered while search is true --> 
+<!-- Поле поиска: Отображается только если опция search в true --> 
 
 {{#search}}
 <div class="ui-columns-search">
@@ -511,16 +511,16 @@ $('#columns').columns({
 </div>
 {{/search}}
 
-<!-- Search Box: Only rendered while search is true --> 
+<!-- /Поле поиска--> 
 
 
-<!-- Columns Table: Only rendered while table is true --> 
+<!-- Таблица Columns: Отображается только если опция table в true --> 
 
 {{#table}}
 <div class="ui-columns-table" data-columns-table="true">
   <table class="ui-table">
 
-    <!-- Columns Table Head: Headers have 4 possible states (sortable, notSortable, sortedUp, sortedDown) -->
+    <!-- Заголовки таблицы Columns: Заголовки имеют 4 возможных состояния - sortable (сортируемый), notSortable (не сортируемый), sortedUp (отсортирован вверх), sortedDown (отсортирован вниз) -->
     <thead>
       {{#headers}} 
         {{#sortable}}
@@ -540,20 +540,20 @@ $('#columns').columns({
         {{/sortedDown}} 
       {{/headers}}  
     </thead>
-    <!-- Columns Table Head: Headers have 4 possible states (sortable, notSortable, sortedUp, sortedDown) -->
+    <!-- Заголовки таблицы Columns -->
 
-    <!-- Columns Table Body: Table columns are rendered outside of this template  -->
+    <!-- Тело таблицы Columns: Столбцы таблицы визуализируются за пределами данного шаблона  -->
     <tbody>
       {{#rows}}
         {{{.}}}
       {{/rows}}
     </tbody>
-    <!-- Columns Table Body: Table columns are rendered outside of this template  -->
+    <!-- Тело таблицы Columns  -->
 
   </table>
 
 
-  <!-- Columns Controls  -->
+  <!-- Средства управления Columns -->
   <div class="ui-table-footer">
     <span class="ui-table-show-rows">Show rows: {{{showRowsMenu}}}</span> 
     <span class="ui-table-results">Results:
@@ -586,24 +586,24 @@ $('#columns').columns({
       {{/nextPageExists}}
     </span>
   </div>
-  <!-- Columns Controls  -->
+  <!-- Средства управления Columns  -->
 
 </div>
 {{/table}}
 
-<!-- Columns Table: Only rendered while table is true -->
+<!-- Таблица Columns -->
 ```
 
 ## API
 ### **create**
 
-This method creates the Columns table on demand.
+Этот метод создает таблицу Columns по требованию.
 
 Внешний вызов:
 ```
 $('#columns').columns('create');
 ```
-To call internally from a plugin use this.create().
+Для вызова изнутри плагина используется this.create().
 
 ### **destroy**
 
@@ -613,67 +613,67 @@ This method destroys all Columns data associated with the selector and removes i
 ```
 $('#columns').columns('destroy');
 ```
-To call internally from a plugin use this.destroy().
+Для вызова изнутри плагина используется this.destroy().
 
 ### **getObject**
 
-This method returns Columns' object
+Этот метод возвращает Columns объект
 
 Внешний вызов:
 ```
 var columns_object = $('#columns').columns('getObject');
 ```
-To call internally from a plugin use this.
+Для вызова изнутри плагина используется this.
 
 ### **getPage**
 
-This method returns the table's current page.
+Этот метод возвращает текущую страницу таблицы.
 
 Внешний вызов:
 ```
 var current_page = $('#columns').columns('getPage');
 ```
-To call internally from a plugin use this.page.
+Для вызова изнутри плагина используется this.page.
 
 ### **getQuery**
 
-This method returns the current search query.
+Этот метод возвращает текущий поисковый запрос.
 
 Внешний вызов:
 ```
 var search_query = $('#columns').columns('getQuery');
 ```
-To call internally from a plugin use this.query.
+Для вызова изнутри плагина используется this.query.
 
 ### **getRange**
 
-This method returns the table's current page range. Range is returned as an object.
+Этот метод возвращает текущий диапазон страниц таблицы. Диапазон возвращается как объект.
 
 Внешний вызов:
 ```
 var range = $('#columns').columns('getRange');
 ```
-To call internally from a plugin use this.range.
+Для вызова изнутри плагина используется this.range.
 
 ### **getRows**
 
-This method returns the table's current page rows. Rows are returned as an array.
+Этот метод возвращает текущие строки на странице таблицы. Строки возвращаются как массив.
 
 Внешний вызов:
 ```
 var rows = $('#columns').columns('getRows');
 ```
-To call internally from a plugin use this.rows.
+Для вызова изнутри плагина используется this.rows.
 
 ### **getTemplate**
 
-This method returns the Column's Mustache template.
+Этот метод возвращает Mustache шаблон Columns.
 
 Внешний вызов:
 ```
 var template = $('#columns').columns('getTemplate');
 ```
-To call internally from a plugin use this.template.
+Для вызова изнутри плагина используется this.template.
 
 ### **getThead**
 
@@ -683,7 +683,7 @@ This method returns the table's thead. Thead is returned as an array.
 ```
 var thead = $('#columns').columns('getThead');
 ```
-To call internally from a plugin use this.thead.
+Для вызова изнутри плагина используется this.thead.
 
 ### **getTotal**
 This method returns an interger of the table's current total. Note: This is total after filters and conditions have been applied.
@@ -692,7 +692,7 @@ This method returns an interger of the table's current total. Note: This is tota
 ```
 var total = $('#columns').columns('getTotal');
 ```
-To call internally from a plugin use this.total.
+Для вызова изнутри плагина используется this.total.
 
 ### **getView**
 
@@ -702,7 +702,7 @@ This method returns the view object that was used to render the Mustache templat
 ```
 var columns_view = $('#columns').columns('getView');
 ```
-To call internally from a plugin use this.view.
+Для вызова изнутри плагина используется this.view.
 
 ### **gotoPage(int)**
 
@@ -712,7 +712,7 @@ This method takes an intiger and if the page exists, changes the table's current
 ```
 $('#columns').columns('gotoPage', 3);
 ```
-To call internally from a plugin use this.gotoPage(3).
+Для вызова изнутри плагина используется this.gotoPage(3).
 
 ### **pageExists(int)**
 
@@ -722,7 +722,7 @@ This method takes an intiger and checks if the page exists in the current table.
 ```
 var page_exists = $('#columns').columns('pageExists', 3);
 ```
-To call internally from a plugin use this.pageExists(3).
+Для вызова изнутри плагина используется this.pageExists(3).
 
 ### **resetData**
 
@@ -732,7 +732,7 @@ This method resets data to it original state and returns the result.
 ```
 $('#columns').columns('resetData');
 ```
-To call internally from a plugin use this.resetDate().
+Для вызова изнутри плагина используется this.resetDate().
 
 ### **setMaster(Array)**
 
@@ -742,7 +742,7 @@ This method overwrites the master data object and requires an Array. This method
 ```
 $('#columns').columns('setMaster', data);
 ```
-To call internally from a plugin use this.setMaster(data).
+Для вызова изнутри плагина используется this.setMaster(data).
 
 ### **setRange()**
 
@@ -752,7 +752,7 @@ This method sets the range of rows based on the current page and total.
 ```
 $('#columns').columns('setRange');
 ```
-To call internally from a plugin use this.setRange().
+Для вызова изнутри плагина используется this.setRange().
 
 ### **setTotal(int)**
 
@@ -761,8 +761,8 @@ This method sets the total number of rows for the table. By default, total is ca
 Внешний вызов:
 ```
 $('#columns').columns('setTotal', 100);
-To call internally from a plugin use this.setTotal(100).
 ```
+Для вызова изнутри плагина используется this.setTotal(100).
 
 ## Creating plugins
 Columns is extensible through the use of plugins and Columns API.
