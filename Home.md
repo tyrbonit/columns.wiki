@@ -415,7 +415,7 @@ $('#columns').columns({
 ```
 * header (String)
 
-REQUIRED. Заголовок столбца в строке заголовков таблицы.
+**ОБЯЗАТЕЛЬНЫЙ**. Заголовок столбца в строке заголовков таблицы.
 ```
 var json = [{"col1":"1", "col2":"one"}, {"col1":"2", "col2":"two"}, {"col1":"3", "col2":"three"}];
 
@@ -429,7 +429,7 @@ $('#columns').columns({
 ```
 * hide (Boolean)
 
-If true, prevents the column from being display. The data within the object is still available to be used by other columns.
+Если true, скрывает столбец, но при этом данные объекта остаются доступными для использования другими столбцами.
 ```
 var json = [{"col1":"1", "col2":"one"}, {"col1":"2", "col2":"two"}, {"col1":"3", "col2":"three"}];
 
@@ -443,7 +443,7 @@ $('#columns').columns({
 ```
 * key (String)
 
-REQUIRED. The corresponding data attribute key for this columns data.
+**ОБЯЗАТЕЛЬНЫЙ**. Соответствующий ключ атрибута data, по которому отображаются данные в столбце.
 ```
 var json = [{"col1":"1", "col2":"one"}, {"col1":"2", "col2":"two"}, {"col1":"3", "col2":"three"}];
 
@@ -457,7 +457,7 @@ $('#columns').columns({
 ```
 * template (String)
 
-The template allows for a row data to be customized by utilizing a Mustache template. All Mustache compatible syntax is available to the Schema Template.
+Шаблон, позволяющий настраивать отображение данных в строке с использование синтаксиса шаблонов Mustache. Синтаксисы, совместимые с Mustache, также доступны для использования в шаблонах в схемы.
 ```
 var json = [{"col1":"1", "col2":"one"}, {"col1":"2", "col2":"two"}, {"col1":"3", "col2":"three"}];
 
