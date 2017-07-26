@@ -221,38 +221,41 @@ _Default_: `1`
 
 ***
 **paginating** (Number)
-***
-If false, the default paginating functionality will be disabled. This may be used to create custom functionality. See Create Plugins for more information.
 
 Default: true
 ***
+Если false, то функция разбивки на страницы по умолчанию будет отключена. Данную опцию можно использовать для создания пользовательских функций. Дополнительные сведения см. В разделе «Создание плагинов».
+
+***
 **plugins** (Array)
+
+Default: null
 ***
 Columns will attempt to call the list of plugins. See Plugins for more information.
 
-Default: null
 ***
 **query** (String)
-***
-If set, will filter data to only to those rows with values that match query.
 
 Default: null
-
+***
+If set, will filter data to only to those rows with values that match query.
+```
 var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
 
 $('#columns').columns({ 
   data: json,
   query:'row2'
 });
-
+```
 ***
 **reverse** (Boolean)
+
+Default: false
 ***
 
 If true, sort data in reverse order; sortBy must be set.
 
-Default: false
-
+```
 var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
 
 $('#columns').columns({ 
@@ -260,14 +263,15 @@ $('#columns').columns({
   sortBy: 'col2',
   reverse: true
 });
-
+```
 ***
 **schema** (Array of Objects)
+
+Default: null
 ***
 If set, formats the table to the schema's design. Each schema object requires two attributes: header (the title of column) and key (the corresponding data attribute key). See Schema, for more information.
 
-Default: null
-
+```
 var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
 
 $('#columns').columns({ 
@@ -277,22 +281,24 @@ $('#columns').columns({
       { "header":"Column 2","key":"col2"}
   ]
 });
-
+```
 ***
 **search** (Boolean)
+
+Default: true
 ***
 
 If true, the search box will be displayed. By default, the search box is true only during initialization. See Templating for more information.
 
-Default: true
 ***
 **searchableFields** (Array of JSON keys)
+
+Default: null
 ***
 
 If set, the listed keys and there associated values will be searched. If null, all data is searchable.
 
-Default: null
-
+```
 var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
 
 $('#columns').columns({ 
@@ -303,39 +309,40 @@ $('#columns').columns({
     { "header":"Column 2","key":"col2"}
   ]
 });
-
+```
 ***
 **searching** (Boolean)
+
+Default: true
 ***
 
 If false, the default searching functionality will be disabled. This may be used to create custom functionality. See Create Plugins for more information.
 
-Default: true
 
 ***
 **showRows** (Array of Numbers)
+
+Default: [5, 10, 25, 50]
 ***
 
 If set, displays a select box with each number as an option.
 
-Default: [5, 10, 25, 50]
-
 ***
 **size** (Number)
+
+Default: 10
 ***
 
 The number of rows to display per page.
 
-Default: 10
-
 ***
 **sortableFields** (Array of JSON keys)
+
+Default: null
 ***
 
 If set, the columns associated with the listed keys will be sortable. If null, all columns will be sortable.
-
-Default: null
-
+```
 var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
 
 $('#columns').columns({ 
@@ -346,44 +353,45 @@ $('#columns').columns({
     { "header":"Column 2","key":"col2"}
   ]
 });
-
+```
 ***
 **sortBy** (String)
-***
-If set, sort data by at that attribute key
 
 Default: null
-
+***
+If set, sort data by at that attribute key
+```
 var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
 
 $('#columns').columns({ 
   data: json,
   sortBy: 'col2'
 });
-
+```
 ***
 **sorting** (Boolean)
+
+Default: true
 ***
 
 If false, the default sorting functionality will be disabled. This may be used to create custom functionality. See Create Plugins for more information.
 
-Default: true
-
 ***
 **templateFile** (String)
+
+Default: null
 ***
 
 The path to an external Mustache Template. If null, default template will be used. See Templating for more information.
 
-Default: null
-
+```
 var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
 
 $('#columns').columns({ 
   data: json,
   template: 'template/custom.mst'
 });
-
+```
 ***
 **Schema** (Array of objects)
 ***
@@ -394,7 +402,7 @@ Schema is an Array of Objects. Each object serves as a table column, and must co
 * condition (Function)
 
 This is a condition that each column data must meet to be displayed. The function must return a Boolean.
-
+```
 var json = [{"col1":"1", "col2":"one"}, {"col1":"2", "col2":"two"}, {"col1":"3", "col2":"three"}];
 
 $('#columns').columns({ 
@@ -404,11 +412,11 @@ $('#columns').columns({
       {"header":"Words","key":"col2"}
   ]
 });
-
+```
 * header (String)
 
 REQUIRED. The title for the column header.
-
+```
 var json = [{"col1":"1", "col2":"one"}, {"col1":"2", "col2":"two"}, {"col1":"3", "col2":"three"}];
 
 $('#columns').columns({ 
@@ -418,10 +426,11 @@ $('#columns').columns({
       {"header":"Words","key":"col2"}
   ]
 });
+```
 * hide (Boolean)
 
 If true, prevents the column from being display. The data within the object is still available to be used by other columns.
-
+```
 var json = [{"col1":"1", "col2":"one"}, {"col1":"2", "col2":"two"}, {"col1":"3", "col2":"three"}];
 
 $('#columns').columns({ 
@@ -431,10 +440,11 @@ $('#columns').columns({
       {"header":"Words","key":"col2", "hide": true}
   ]
 });
+```
 * key (String)
 
 REQUIRED. The corresponding data attribute key for this columns data.
-
+```
 var json = [{"col1":"1", "col2":"one"}, {"col1":"2", "col2":"two"}, {"col1":"3", "col2":"three"}];
 
 $('#columns').columns({ 
@@ -444,10 +454,11 @@ $('#columns').columns({
       {"header":"Words","key":"col2"}
   ]
 });
+```
 * template (String)
 
 The template allows for a row data to be customized by utilizing a Mustache template. All Mustache compatible syntax is available to the Schema Template.
-
+```
 var json = [{"col1":"1", "col2":"one"}, {"col1":"2", "col2":"two"}, {"col1":"3", "col2":"three"}];
 
 $('#columns').columns({ 
@@ -457,5 +468,5 @@ $('#columns').columns({
       {"header":"Words","key":"col2"}
   ]
 });
-
+```
 
