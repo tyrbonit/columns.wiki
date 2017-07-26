@@ -155,7 +155,7 @@ _Default_: `true`
 ***
 **data** (Object)
 ***
-ОБЯЗАТЕЛЬНЫЙ. Данные, используемые для построение таблицы.
+ОБЯЗАТЕЛЬНЫЙ. Представляет собой объект данных, используемых для построение таблицы.
 ```
  var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
  
@@ -187,5 +187,18 @@ var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2
 $('#columns').columns({ 
   data: json, 
   oddRowClass: 'odd-rows'
+});
+```
+***
+**liveSearch** (Boolean)
+_Default_: `true`
+***
+Если true, то результаты будут фильтроваться каждом при нажатии клавиш. Если false, то поиск не будет начинаться до тех пор, пока не будет нажата клавиша «enter».
+```
+var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
+
+$('#columns').columns({ 
+  data: json,
+  liveSearch: false
 });
 ```
