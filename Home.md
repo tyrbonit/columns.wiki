@@ -477,28 +477,119 @@ $('#columns').columns({
 
 Если пользовательский шаблон не задан, будет использоваться шаблон по умолчанию. Переменные, которые передаются в шаблон, хранятся в объекте view. По умолчанию в this.view хранятся следующие переменные:
 
-`prevPage`: The number of the previous page.
+`prevPage`: Номер предыдущей страницы.
 
-`nextPage`: The number of the next page.
+`nextPage`: Номер следующей страницы.
 
-`prevPageExist`: If true, there is a valid previous page.
+`prevPageExist`: Если true, то существует предыдущая страница.
 
-`nextPageExists`: If true, there is a valid next page.
+`nextPageExists`: Если true, то существует следующая страница.
 
-`resultRange`: The range of rows currently being displayed.
+`resultRange`: Диапазон строк, отображаемых в настоящее время.
 
-`tableTotal`: The total number of rows for the entire table.
+`tableTotal`: Общее количество строк для всей таблицы.
 
-`showRowsMenu`: Outputs the Show Rows select box.
+`showRowsMenu`: Выводит окно выбора строк.
 
-`rows`: An object containing the rows data for the current page.
+`rows`: Объект, содержащий данные строк для текущей страницы.
 
-`headers`: An object containing the header data. Headers can be one of four possible states (sortable,notSortable,sortedUp,sortedDown)
+`headers`: Объект, содержащий данные заголовка. Заголовки могут быть в одном из четырех возможных состояний (sortable,notSortable,sortedUp,sortedDown)
 
-`query`: The current query value, if any.
+`query`: Текущее значение запроса, если оно есть.
 
-`search`: If true, the search box will be rendered. By default Columns will only render the search box once during initialization.
+`search`: Если true, то поле поиска будет отображаться. По умолчанию столбцы будут отображать поле поиска только при инициализации.
 
-`table`: If true, the table will be rendered. Unlike the search box, the table is render each time the user calls for different data (i.e. next page, search, sort)
+`table`: Если true, то таблица будет отображаться. В отличие от окна поиска, таблица визуализируется каждый раз, когда пользователь вызывает разные данные (т.е. при переходе на следующую страницу, при поиске, сортировке)
 
-### Default Template
+### Шаблон по умолчанию
+```
+<!-- Search Box: Only rendered while search is true --> 
+
+{{#search}}
+<div class="ui-columns-search">
+  <input class="ui-table-search" placeholder="Search" type="text" name="query" data-columns-search="true" value="{{query}}" />
+</div>
+{{/search}}
+
+<!-- Search Box: Only rendered while search is true --> 
+
+
+<!-- Columns Table: Only rendered while table is true --> 
+
+{{#table}}
+<div class="ui-columns-table" data-columns-table="true">
+  <table class="ui-table">
+
+    <!-- Columns Table Head: Headers have 4 possible states (sortable, notSortable, sortedUp, sortedDown) -->
+    <thead>
+      {{#headers}} 
+        {{#sortable}}
+          <th class="" data-columns-sortby="{{key}}">{{header}}</th>
+        {{/sortable}}
+
+        {{#notSortable}}
+          <th class="" data-columns-sortby="{{key}}">{{header}}</th>
+        {{/notSortable}}
+
+        {{#sortedUp}}
+          <th class="ui-table-sort-up" data-columns-sortby="{{key}}">{{header}} <span class="ui-arrow">▲<</span>/th>
+        {{/sortedUp}}
+
+        {{#sortedDown}}
+          <th class="ui-table-sort-down" data-columns-sortby="{{key}}">{{header}} <span class="ui-arrow">▼</span></th>
+        {{/sortedDown}} 
+      {{/headers}}  
+    </thead>
+    <!-- Columns Table Head: Headers have 4 possible states (sortable, notSortable, sortedUp, sortedDown) -->
+
+    <!-- Columns Table Body: Table columns are rendered outside of this template  -->
+    <tbody>
+      {{#rows}}
+        {{{.}}}
+      {{/rows}}
+    </tbody>
+    <!-- Columns Table Body: Table columns are rendered outside of this template  -->
+
+  </table>
+
+
+  <!-- Columns Controls  -->
+  <div class="ui-table-footer">
+    <span class="ui-table-show-rows">Show rows: {{{showRowsMenu}}}</span> 
+    <span class="ui-table-results">Results:
+      <strong>{{pageRange.start}} – {{pageRange.end}}</strong> of
+      <strong>{{tableTotal}}</strong>
+    </span> 
+    <span class="ui-table-controls">
+      {{#prevPageExists}} 
+        <span class="ui-table-control-prev" data-columns-page="{{prevPage}}">
+          <img src="images/arrow-left.png">
+        </span>
+      {{/prevPageExists}}
+
+      {{^prevPageExists}}
+        <span class="ui-table-control-disabled">
+          <img src="images/arrow-left.png">
+        </span>
+      {{/prevPageExists}}       
+
+      {{#nextPageExists}}
+        <span class="ui-table-control-next" data-columns-page="{{nextPage}}">
+          <img src="images/arrow-right.png">
+        </span>
+      {{/nextPageExists}}
+
+      {{^nextPageExists}}
+        <span class="ui-table-control-disabled">
+          <img src="images/arrow-right.png">
+        </span>
+      {{/nextPageExists}}
+    </span>
+  </div>
+  <!-- Columns Controls  -->
+
+</div>
+{{/table}}
+
+<!-- Columns Table: Only rendered while table is true -->
+```
