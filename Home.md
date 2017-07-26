@@ -763,3 +763,40 @@ This method sets the total number of rows for the table. By default, total is ca
 $('#columns').columns('setTotal', 100);
 To call internally from a plugin use this.setTotal(100).
 ```
+
+## Creating plugins
+Columns is extensible through the use of plugins and Columns API.
+
+The basic plugin structure should look like this. All plugins must include a `init` and a `create` method. The `ini`t method is only called once during initialization. The `create` method is called write before a new table display is called.
+```
+if (typeof ColumnsPlugins === 'undefined') var ColumnsPlugins = {};
+  ColumnsPlugins.your_plugin = {
+      init: function() {
+
+      },
+
+      create: function() {
+
+      }
+  }
+```
+Plugins can be added to Columns by using the plugins option
+```
+var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
+
+$('#columns').columns({ 
+  data: json,
+  plugins: ['gotopage']
+});
+```
+### Event Handlers
+
+It is possible for plugins to customize event handlers by overwriting the following variables.
+
+`pageHandler`: Called when the page navigation (previous or next page) is used. The requested page is set to this.page prior to pageHandler being called.
+
+`searchHandler`: Called when a search is initiated. The search query is set to this.query prior to searchHandler being called.
+
+`sizeHandler`: Called when the table size is changed. The table size is set to this.size prior to sizeHandler being called.
+
+`sortHandler`: Called when the table is sorted. The field to sortBy is set to this.sortBy and the direction is set to this.reverse (if true, ascending) prior to sortHandler being called.
