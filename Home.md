@@ -288,7 +288,7 @@ $('#columns').columns({
 Default: true
 ***
 
-If true, the search box will be displayed. By default, the search box is true only during initialization. See Templating for more information.
+Если true, то появится поле поиска. По умолчанию полк поиска включено только во время инициализации. Дополнительную информацию см. В разделе «Шаблонизация».
 
 ***
 **searchableFields** (Array of JSON keys)
@@ -296,7 +296,7 @@ If true, the search box will be displayed. By default, the search box is true on
 Default: null
 ***
 
-If set, the listed keys and there associated values will be searched. If null, all data is searchable.
+Если установлено, то поиск будет выполняться в значениях перечисленных ключей. Если значение null, то все данные доступны для поиска.
 
 ```
 var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
@@ -316,7 +316,7 @@ $('#columns').columns({
 Default: true
 ***
 
-If false, the default searching functionality will be disabled. This may be used to create custom functionality. See Create Plugins for more information.
+Если false, то функция поиска по умолчанию будет отключена. Данную опцию можно использовать для создания пользовательских функций. Дополнительные сведения см. В разделе «Создание плагинов».
 
 
 ***
@@ -325,7 +325,7 @@ If false, the default searching functionality will be disabled. This may be used
 Default: [5, 10, 25, 50]
 ***
 
-If set, displays a select box with each number as an option.
+Если установлено, то отображается поле выбора количества отображаемых строк.
 
 ***
 **size** (Number)
@@ -333,7 +333,7 @@ If set, displays a select box with each number as an option.
 Default: 10
 ***
 
-The number of rows to display per page.
+Количество отображаемых строк на странице.
 
 ***
 **sortableFields** (Array of JSON keys)
@@ -341,7 +341,7 @@ The number of rows to display per page.
 Default: null
 ***
 
-If set, the columns associated with the listed keys will be sortable. If null, all columns will be sortable.
+Если установлено, то столбцы, связанные с перечисленными ключами, будут сортируемыми. Если значение null, то все столбцы будут сортируемыми.
 ```
 var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
 
@@ -359,7 +359,7 @@ $('#columns').columns({
 
 Default: null
 ***
-If set, sort data by at that attribute key
+Если установлено, то данные сортируются по заданному ключу атрибута объекта данных
 ```
 var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
 
@@ -374,7 +374,7 @@ $('#columns').columns({
 Default: true
 ***
 
-If false, the default sorting functionality will be disabled. This may be used to create custom functionality. See Create Plugins for more information.
+Если false, то функция сортировки по умолчанию будет отключена. Данную опцию можно использовать для создания пользовательских функций. Дополнительные сведения см. В разделе «Создание плагинов».
 
 ***
 **templateFile** (String)
@@ -382,7 +382,7 @@ If false, the default sorting functionality will be disabled. This may be used t
 Default: null
 ***
 
-The path to an external Mustache Template. If null, default template will be used. See Templating for more information.
+Путь к внешнему Mustache шаблону. Если null, то используется шаблон по умолчанию. Дополнительную информацию см. В разделе «Шаблонизация».
 
 ```
 var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
@@ -395,27 +395,27 @@ $('#columns').columns({
 ***
 **Schema** (Array of objects)
 ***
-Schema is a blueprint for columns to build the table. With schema you can set column order and column header or even remove columns all together from the original data. Schema allows for templates to be create for row data, and conditional statements can be added to show only desired data.
+Схема является основой плагина для построения таблицы. С помощью схемы можно задать порядок следования столбцов и заголовки столбцов или даже удалить столбцы вместе с исходными данными. Схема допускает использование шаблонов для создания представления данных в каждой строке, а также условных операторов для отображения только нужных данных.
 
-Schema is an Array of Objects. Each object serves as a table column, and must contain a header and key attribute. The order in which the object are place in the array is the order that they will appear in the table. See below for additional information about the different options that can be applied to each schema object.
+Схема представляет собой массив объектов, каждый объект которого представляет собой столбец таблицы и обязательно должен содержать атрибуты header и key. Порядок расположения объектов в массиве соответствует порядку отображения столбцев в таблице. Ниже указана дополнительная информация о различных параметрах, которые могут применяться к каждому объекту схемы.
 
 * condition (Function)
 
-This is a condition that each column data must meet to be displayed. The function must return a Boolean.
+Это условие, согласно которому определяется видимость данных в столбце. Функция должна возвращать логическое значение.
 ```
 var json = [{"col1":"1", "col2":"one"}, {"col1":"2", "col2":"two"}, {"col1":"3", "col2":"three"}];
 
 $('#columns').columns({ 
   data: json,
   schema:[
-      {"header":"Numbers","key":"col1", "condition":function(val) { return (val%2 != 0); /*only show odd numbers */ } },
+      {"header":"Numbers","key":"col1", "condition":function(val) { return (val%2 != 0); /* Показывать только нечетные числа */ } },
       {"header":"Words","key":"col2"}
   ]
 });
 ```
 * header (String)
 
-REQUIRED. The title for the column header.
+REQUIRED. Заголовок столбца в строке заголовков таблицы.
 ```
 var json = [{"col1":"1", "col2":"one"}, {"col1":"2", "col2":"two"}, {"col1":"3", "col2":"three"}];
 
