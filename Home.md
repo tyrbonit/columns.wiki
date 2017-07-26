@@ -716,7 +716,7 @@ $('#columns').columns('gotoPage', 3);
 
 ### **pageExists(int)**
 
-This method takes an intiger and checks if the page exists in the current table. Returns boolean. Note: Pages start with 1.
+Этот метод принимает целое число и проверяет, существует ли страница в текущей таблице. Возвращает логическое значение. Примечание: страницы начинаются с 1.
 
 Внешний вызов:
 ```
@@ -726,7 +726,7 @@ var page_exists = $('#columns').columns('pageExists', 3);
 
 ### **resetData**
 
-This method resets data to it original state and returns the result.
+Этот метод сбрасывает данные в исходное состояние и возвращает результат.
 
 Внешний вызов:
 ```
@@ -736,7 +736,7 @@ $('#columns').columns('resetData');
 
 ### **setMaster(Array)**
 
-This method overwrites the master data object and requires an Array. This method would be used to display new data after initialization.
+Этот метод перезаписывает объект основных данных и требует массив. Этот метод будет использоваться для отображения новых данных после инициализации.
 
 Внешний вызов:
 ```
@@ -746,7 +746,7 @@ $('#columns').columns('setMaster', data);
 
 ### **setRange()**
 
-This method sets the range of rows based on the current page and total.
+Этот метод устанавливает диапазон строк на основе текущей страницы и итогового значения.
 
 Внешний вызов:
 ```
@@ -756,7 +756,7 @@ $('#columns').columns('setRange');
 
 ### **setTotal(int)**
 
-This method sets the total number of rows for the table. By default, total is calculated by Columns. To prevent Columns from overwriting total, searching should be disabled.
+Этот метод устанавливает итоговое количество строк для таблицы. По умолчанию итог вычисляется Columns. Для предотвращения Columns от перезаписи итога, поиск должен быть отключен.
 
 Внешний вызов:
 ```
@@ -764,10 +764,10 @@ $('#columns').columns('setTotal', 100);
 ```
 Для вызова изнутри плагина используется this.setTotal(100).
 
-## Creating plugins
-Columns is extensible through the use of plugins and Columns API.
+## Создание плагинов
+Columns является расширяемым благодаря использованию плагинов и Columns API.
 
-The basic plugin structure should look like this. All plugins must include a `init` and a `create` method. The `ini`t method is only called once during initialization. The `create` method is called write before a new table display is called.
+Основная структура плагина должна выглядеть так: Все плагины должны включать в себя метод `init` и` create`. Метод `init` вызывается только один раз во время инициализации. Метод `create` вызывается методом write перед каждым вызовом нового отображения таблицы.
 ```
 if (typeof ColumnsPlugins === 'undefined') var ColumnsPlugins = {};
   ColumnsPlugins.your_plugin = {
@@ -780,7 +780,7 @@ if (typeof ColumnsPlugins === 'undefined') var ColumnsPlugins = {};
       }
   }
 ```
-Plugins can be added to Columns by using the plugins option
+Плагины можно добавить в Columns, используя опцию plugins
 ```
 var json = [{"col1":"row1", "col2":"row1", "col3":"row1"}, {"col1":"row2", "col2":"row2", "col3":"row2"}];
 
@@ -789,14 +789,14 @@ $('#columns').columns({
   plugins: ['gotopage']
 });
 ```
-### Event Handlers
+### Обработчики событий
 
-It is possible for plugins to customize event handlers by overwriting the following variables.
+Это возможность настройки обработчиков событий для плагинов путем переписи следующих переменных.
 
-`pageHandler`: Called when the page navigation (previous or next page) is used. The requested page is set to this.page prior to pageHandler being called.
+`pageHandler`: Вызывается при использовании навигации по страницам (предыдущая или следующая страница). Запрашиваемая страница сохраняется в this.page перед вызовом pageHandler.
 
-`searchHandler`: Called when a search is initiated. The search query is set to this.query prior to searchHandler being called.
+`searchHandler`: Вызывается при начале поиска. Поисковый запрос сохраняется в this.query перед вызовом searchHandler.
 
-`sizeHandler`: Called when the table size is changed. The table size is set to this.size prior to sizeHandler being called.
+`sizeHandler`: Вызывается, когда размер таблицы изменен. Размер таблицы сохраняется в this.size перед вызовом sizeHandler.
 
-`sortHandler`: Called when the table is sorted. The field to sortBy is set to this.sortBy and the direction is set to this.reverse (if true, ascending) prior to sortHandler being called.
+`sortHandler`: Вызывается, когда таблица отсортирована. Поле sortBy сохраняется на this.sortBy, а направление сортировки сохраняется в this.reverse (если true, то по возрастанию) перед вызовом sortHandler.
